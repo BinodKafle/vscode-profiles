@@ -1,64 +1,44 @@
 #!/usr/bin/env python3
-"""Unpack a .code-profile into src/<profile>/. The reverse of build.py.
+"""Update an existing profile from a new VS Code export.
 
 Usage:
-    python3 scripts/unpack.py <file.code-profile> [<profile>]
+    python3 scripts/unpack.py <exported.code-profile> <profile-id>
 
-<profile> is the folder name to use under src/. It defaults to the file name
-without its extension. Existing files in that folder are overwritten.
+Overwrites the settings, keybindings and extensions in src/<profile-id>/, and the
+matching fields in profile.json. The id, name, description, author, platforms and
+requires fields are kept. To add a new profile, use new_profile.py instead.
 """
 
-import json
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src"
-KEYS = {"name", "icon", "settings", "keybindings", "extensions", "globalState"}
-
-
-def write_text(path, text):
-    # newline="" turns off newline translation, so the text is written unchanged.
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(text)
-
-
-def pretty(value):
-    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+from common import SRC, ProfileError, load_meta, pretty, profile_ids, write_export, write_text
 
 
 def main():
-    if len(sys.argv) not in (2, 3) or sys.argv[1] in ("-h", "--help"):
+    if len(sys.argv) != 3:
         sys.exit(__doc__.strip())
-    source = Path(sys.argv[1])
-    name = sys.argv[2] if len(sys.argv) == 3 else source.stem
-    if name in ("", ".", "..") or "/" in name or "\\" in name:
-        sys.exit(f"error: not a valid profile folder name: {name!r}")
+    source, profile_id = sys.argv[1:]
+    try:
+        if profile_id not in profile_ids():
+            raise ProfileError(f"no such profile: src/{profile_id} (see new_profile.py)")
+        meta = load_meta(profile_id)
+        export, notes = write_export(source, profile_id)
+    except ProfileError as e:
+        sys.exit(f"error: {e}")
 
-    profile = json.loads(source.read_text(encoding="utf-8"))
-    if profile.keys() != KEYS:
-        # Refuse rather than silently drop or invent a section.
-        sys.exit(
-            f"error: expected the keys {sorted(KEYS)}, found {sorted(profile.keys())}"
-        )
+    if export["keybindingsPlatform"] is None:
+        if (SRC / profile_id / "keybindings.jsonc").exists():
+            notes.append("the export has no keybindings: kept the existing keybindings.jsonc")
+    else:
+        meta["keybindingsPlatform"] = export["keybindingsPlatform"]
+    meta["icon"] = export["icon"] or meta["icon"]
+    meta["globalState"] = export["globalState"]
+    write_text(SRC / profile_id / "profile.json", pretty(meta))
 
-    settings = json.loads(profile["settings"])
-    keybindings = json.loads(profile["keybindings"])
-    extensions = json.loads(profile["extensions"])
-    meta = {
-        "name": profile["name"],
-        "icon": profile["icon"],
-        "keybindingsPlatform": keybindings["platform"],
-        "globalState": json.loads(profile["globalState"]),
-    }
-
-    out = SRC / name
-    out.mkdir(parents=True, exist_ok=True)
-    write_text(out / "settings.jsonc", settings["settings"])
-    write_text(out / "keybindings.jsonc", keybindings["keybindings"])
-    write_text(out / "extensions.json", pretty(extensions))
-    write_text(out / "profile.json", pretty(meta))
-    print(f"unpacked {source.name} into {out.relative_to(ROOT)}")
+    print(f"updated src/{profile_id}")
+    for note in notes:
+        print(f"  note: {note}")
+    print("Review the changes with git diff, then run scripts/build.py.")
 
 
 if __name__ == "__main__":
