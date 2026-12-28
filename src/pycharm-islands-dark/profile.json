@@ -1,0 +1,10 @@
+{
+  "name": "PyCharm Islands",
+  "icon": "snake",
+  "keybindingsPlatform": 1,
+  "globalState": {
+    "storage": {
+      "workbench.panel.alignment": "justify"
+    }
+  }
+}

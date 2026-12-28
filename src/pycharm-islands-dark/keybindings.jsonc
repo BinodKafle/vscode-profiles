@@ -1,0 +1,12 @@
+// PyCharm's macOS keymap comes from the 'IntelliJ IDEA Keybindings' extension.
+// These add double-Shift and the Python run shortcuts it can't know about.
+[
+  // Search Everywhere (double Shift)
+  {"key": "shift shift", "command": "workbench.action.quickOpen"},
+  // Run context configuration (⌃⇧R) → run the current Python file
+  {"key": "ctrl+shift+r", "command": "python.execInTerminal", "when": "editorTextFocus && editorLangId == 'python'"},
+  // Debug context configuration (⌃⇧D) → debug the current Python file
+  {"key": "ctrl+shift+d", "command": "debugpy.debugInTerminal", "when": "editorTextFocus && editorLangId == 'python'"},
+  // Execute Selection in Python Console (⌥⇧E)
+  {"key": "alt+shift+e", "command": "python.execSelectionInTerminal", "when": "editorTextFocus && editorLangId == 'python'"}
+]
