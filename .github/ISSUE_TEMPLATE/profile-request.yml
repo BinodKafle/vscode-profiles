@@ -1,0 +1,26 @@
+name: Request a profile
+description: Suggest a new profile for the collection.
+title: "[Request] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the profile look and behave like?
+      description: Name the editor, theme or workflow it should follow.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Useful details
+      description: Links, screenshots, extensions or settings that would help.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - "Yes, I can open a pull request"
+        - "I can test it"
+        - "No, this is only a suggestion"
+    validations:
+      required: true

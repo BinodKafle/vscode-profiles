@@ -1,5 +1,12 @@
 {
+  "id": "pycharm-islands-dark",
   "name": "PyCharm Islands",
+  "description": "Looks and behaves much like PyCharm 2026.3 with the Islands Dark theme.",
+  "author": "BinodKafle",
+  "platforms": [
+    "macos"
+  ],
+  "requires": "A recent VS Code with the Modern UI, and the JetBrains Mono font.",
   "icon": "snake",
   "keybindingsPlatform": 1,
   "globalState": {

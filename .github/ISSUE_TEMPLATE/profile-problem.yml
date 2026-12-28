@@ -1,0 +1,40 @@
+name: Problem with a profile
+description: Something in a profile looks wrong or does not work.
+title: "[Problem] "
+body:
+  - type: input
+    id: profile
+    attributes:
+      label: Profile
+      placeholder: pycharm-islands-dark
+    validations:
+      required: true
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version
+      description: 'Run "Help: About" from the Command Palette to find it.'
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Say what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if the problem is visible. Check it for private information first.

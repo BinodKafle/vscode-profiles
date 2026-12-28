@@ -1,44 +1,30 @@
 [
   {
-    "identifier": {
-      "id": "k--kato.intellij-idea-keybindings"
-    },
+    "id": "k--kato.intellij-idea-keybindings",
     "displayName": "IntelliJ IDEA Keybindings"
   },
   {
-    "identifier": {
-      "id": "AtomMaterial.a-file-icon-vscode"
-    },
+    "id": "AtomMaterial.a-file-icon-vscode",
     "displayName": "Atom Material Icons"
   },
   {
-    "identifier": {
-      "id": "ms-python.python"
-    },
+    "id": "ms-python.python",
     "displayName": "Python"
   },
   {
-    "identifier": {
-      "id": "ms-python.vscode-pylance"
-    },
+    "id": "ms-python.vscode-pylance",
     "displayName": "Pylance"
   },
   {
-    "identifier": {
-      "id": "ms-python.debugpy"
-    },
+    "id": "ms-python.debugpy",
     "displayName": "Python Debugger"
   },
   {
-    "identifier": {
-      "id": "ms-python.autopep8"
-    },
+    "id": "ms-python.autopep8",
     "displayName": "autopep8"
   },
   {
-    "identifier": {
-      "id": "ms-python.isort"
-    },
+    "id": "ms-python.isort",
     "displayName": "isort"
   }
 ]
